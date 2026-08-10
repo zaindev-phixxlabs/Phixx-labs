@@ -1,0 +1,586 @@
+/* AboutPage.css - All classes prefixed with aboutpage */
+
+:root {
+  --aboutpage-primary: #6366f1;
+  --aboutpage-primary-dark: #4f46e5;
+  --aboutpage-primary-light: #818cf8;
+  --aboutpage-secondary: #ec489a;
+  --aboutpage-accent: #14b8a6;
+  --aboutpage-dark: #0f172a;
+  --aboutpage-dark-light: #1e293b;
+  --aboutpage-gray: #64748b;
+  --aboutpage-gray-light: #94a3b8;
+  --aboutpage-light: #f8fafc;
+  --aboutpage-white: #ffffff;
+  --aboutpage-border: #e2e8f0;
+  --aboutpage-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --aboutpage-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --aboutpage-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --aboutpage-shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --aboutpage-shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --aboutpage-gradient-primary: linear-gradient(135deg, #6366f1 0%, #ec489a 100%);
+  --aboutpage-gradient-subtle: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(236, 72, 153, 0.05) 100%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.aboutpage-wrapper {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--aboutpage-white);
+  color: var(--aboutpage-dark);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.aboutpage-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Typography */
+.aboutpage-gradient-text {
+  background: var(--aboutpage-gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+
+/* Section Header */
+.aboutpage-section-header {
+  margin-bottom: 48px;
+}
+
+.aboutpage-section-header-centered {
+  text-align: center;
+}
+
+.aboutpage-section-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--aboutpage-primary);
+  background: rgba(99, 102, 241, 0.1);
+  padding: 6px 14px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+
+.aboutpage-section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--aboutpage-dark);
+}
+
+@media (max-width: 768px) {
+  .aboutpage-section-title {
+    font-size: 2rem;
+  }
+  .aboutpage-container {
+    padding: 0 24px;
+  }
+}
+
+/* Hero Section - CENTERED */
+.aboutpage-hero {
+  padding: 120px 0 80px;
+  background: linear-gradient(135deg, #fef9ff 0%, #f0f9ff 100%);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.aboutpage-hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.aboutpage-hero::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -20%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.aboutpage-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.aboutpage-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--aboutpage-white);
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--aboutpage-gray);
+  box-shadow: var(--aboutpage-shadow-sm);
+  margin-bottom: 32px;
+}
+
+.aboutpage-badge-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--aboutpage-primary);
+  border-radius: 50%;
+  display: inline-block;
+  animation: aboutpage-pulse 2s infinite;
+}
+
+@keyframes aboutpage-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.9); }
+}
+
+.aboutpage-hero-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+  color: var(--aboutpage-dark);
+}
+
+@media (max-width: 768px) {
+  .aboutpage-hero-title {
+    font-size: 2.5rem;
+  }
+}
+
+.aboutpage-hero-description {
+  font-size: 1.2rem;
+  color: var(--aboutpage-gray);
+  margin-bottom: 32px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.aboutpage-hero-quote {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--aboutpage-dark);
+  background: var(--aboutpage-white);
+  display: inline-block;
+  padding: 16px 28px;
+  border-radius: 60px;
+  box-shadow: var(--aboutpage-shadow-lg);
+  margin-bottom: 24px;
+}
+
+.aboutpage-quote-mark {
+  color: var(--aboutpage-primary);
+  font-size: 1.8rem;
+  font-weight: 400;
+  margin: 0 4px;
+}
+
+.aboutpage-hero-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(99, 102, 241, 0.1);
+  padding: 12px 24px;
+  border-radius: 100px;
+  font-weight: 500;
+  color: var(--aboutpage-primary);
+}
+
+.aboutpage-hero-verdict svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Philosophy Section */
+.aboutpage-philosophy {
+  padding: 80px 0;
+  background: var(--aboutpage-white);
+}
+
+.aboutpage-philosophy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px;
+  margin-top: 24px;
+}
+
+.aboutpage-philosophy-card {
+  background: var(--aboutpage-white);
+  border: 1px solid var(--aboutpage-border);
+  border-radius: 32px;
+  padding: 32px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.aboutpage-philosophy-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 0;
+  background: var(--aboutpage-gradient-primary);
+  transition: height 0.3s ease;
+}
+
+.aboutpage-philosophy-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--aboutpage-shadow-xl);
+  border-color: transparent;
+}
+
+.aboutpage-philosophy-card:hover::before {
+  height: 100%;
+}
+
+.aboutpage-card-icon {
+  width: 56px;
+  height: 56px;
+  background: var(--aboutpage-gradient-subtle);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: var(--aboutpage-primary);
+}
+
+.aboutpage-card-letter {
+  font-size: 4rem;
+  font-weight: 800;
+  color: rgba(99, 102, 241, 0.15);
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  line-height: 1;
+}
+
+.aboutpage-card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--aboutpage-dark);
+}
+
+.aboutpage-card-text {
+  color: var(--aboutpage-gray);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.aboutpage-card-divider {
+  width: 40px;
+  height: 3px;
+  background: var(--aboutpage-primary);
+  border-radius: 3px;
+  margin: 20px 0 16px;
+  transition: width 0.3s ease;
+}
+
+.aboutpage-philosophy-card:hover .aboutpage-card-divider {
+  width: 60px;
+}
+
+.aboutpage-card-quote {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--aboutpage-dark-light);
+  font-style: italic;
+}
+
+/* Quote Block */
+.aboutpage-quote-block {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-radius: 48px;
+  padding: 48px;
+  margin: 60px 0;
+  position: relative;
+  border: 1px solid var(--aboutpage-border);
+}
+
+.aboutpage-quote-block-dark {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: var(--aboutpage-white);
+}
+
+.aboutpage-quote-block-dark .aboutpage-quote-text {
+  color: var(--aboutpage-white);
+}
+
+.aboutpage-quote-block-dark .aboutpage-quote-author span {
+  color: var(--aboutpage-gray-light);
+}
+
+.aboutpage-quote-icon {
+  margin-bottom: 24px;
+  color: var(--aboutpage-primary);
+}
+
+.aboutpage-quote-text {
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 32px;
+  color: var(--aboutpage-dark);
+}
+
+@media (max-width: 768px) {
+  .aboutpage-quote-block {
+    padding: 32px;
+  }
+  .aboutpage-quote-text {
+    font-size: 1.2rem;
+  }
+}
+
+.aboutpage-quote-author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.aboutpage-author-line {
+  width: 40px;
+  height: 2px;
+  background: var(--aboutpage-primary);
+}
+
+.aboutpage-quote-author span {
+  font-weight: 600;
+  color: var(--aboutpage-gray);
+}
+
+/* Team Section */
+.aboutpage-team {
+  padding: 80px 0;
+  background: var(--aboutpage-light);
+}
+
+.aboutpage-team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 40px;
+  margin-top: 48px;
+}
+
+.aboutpage-team-card {
+  background: var(--aboutpage-white);
+  border-radius: 40px;
+  padding: 40px;
+  transition: all 0.3s ease;
+  border: 1px solid var(--aboutpage-border);
+}
+
+.aboutpage-team-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--aboutpage-shadow-xl);
+  border-color: var(--aboutpage-primary-light);
+}
+
+.aboutpage-team-avatar {
+  margin-bottom: 24px;
+}
+
+.aboutpage-avatar-icon {
+  width: 80px;
+  height: 80px;
+  background: var(--aboutpage-gradient-subtle);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--aboutpage-primary);
+}
+
+.aboutpage-team-name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--aboutpage-dark);
+}
+
+.aboutpage-team-role {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--aboutpage-primary);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--aboutpage-primary);
+  display: inline-block;
+}
+
+.aboutpage-team-bio {
+  color: var(--aboutpage-gray);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.aboutpage-team-focus {
+  background: var(--aboutpage-gradient-subtle);
+  padding: 16px 20px;
+  border-radius: 24px;
+  font-size: 0.9rem;
+  color: var(--aboutpage-dark-light);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.aboutpage-team-focus svg {
+  flex-shrink: 0;
+  color: var(--aboutpage-primary);
+  margin-top: 2px;
+}
+
+.aboutpage-team-focus strong {
+  color: var(--aboutpage-dark);
+}
+
+@media (max-width: 768px) {
+  .aboutpage-team-grid {
+    grid-template-columns: 1fr;
+  }
+  .aboutpage-team-card {
+    padding: 32px;
+  }
+}
+
+/* Closing Section */
+.aboutpage-closing-section {
+  padding: 60px 0 80px;
+  background: var(--aboutpage-white);
+}
+
+.aboutpage-expansion-box {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(236, 72, 153, 0.05) 100%);
+  border-radius: 32px;
+  padding: 40px;
+  margin-top: 40px;
+  text-align: center;
+  border: 1px solid var(--aboutpage-border);
+}
+
+.aboutpage-expansion-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background: var(--aboutpage-white);
+  border-radius: 50%;
+  margin-bottom: 24px;
+  color: var(--aboutpage-primary);
+  box-shadow: var(--aboutpage-shadow-md);
+}
+
+.aboutpage-expansion-text {
+  font-size: 1.2rem;
+  color: var(--aboutpage-gray);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.aboutpage-expansion-text strong {
+  color: var(--aboutpage-primary);
+}
+
+/* Nav and Footer Placeholders */
+.aboutpage-nav-placeholder,
+.aboutpage-footer-placeholder {
+  height: 1px;
+  background: transparent;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .aboutpage-container {
+    padding: 0 20px;
+  }
+  
+  .aboutpage-hero {
+    padding: 80px 0 60px;
+  }
+  
+  .aboutpage-hero-title {
+    font-size: 2rem;
+  }
+  
+  .aboutpage-hero-quote {
+    font-size: 1.1rem;
+    padding: 12px 20px;
+  }
+  
+  .aboutpage-philosophy-grid {
+    gap: 20px;
+  }
+  
+  .aboutpage-philosophy-card {
+    padding: 24px;
+  }
+  
+  .aboutpage-card-letter {
+    font-size: 3rem;
+  }
+  
+  .aboutpage-expansion-box {
+    padding: 32px 24px;
+  }
+  
+  .aboutpage-expansion-text {
+    font-size: 1rem;
+  }
+}
+
+/* Animations */
+@keyframes aboutpage-fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aboutpage-philosophy-card,
+.aboutpage-team-card,
+.aboutpage-quote-block {
+  animation: aboutpage-fadeInUp 0.6s ease-out forwards;
+}
+
+.aboutpage-philosophy-card:nth-child(1) { animation-delay: 0.1s; }
+.aboutpage-philosophy-card:nth-child(2) { animation-delay: 0.2s; }
+.aboutpage-philosophy-card:nth-child(3) { animation-delay: 0.3s; }
+.aboutpage-philosophy-card:nth-child(4) { animation-delay: 0.4s; }
+.aboutpage-philosophy-card:nth-child(5) { animation-delay: 0.5s; }

@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+
+
+/* Hide default cursor */
+html, body, button, a, input, textarea, select, .btn, .link {
+  cursor: none !important;
+}
+
+/* Main cursor - Purple tech style */
+.tech-cursor {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: #a855f7;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: all 0.1s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  will-change: left, top;
+  box-shadow: 0 0 10px #a855f7, 0 0 20px #a855f7;
+}
+
+/* Glow effect */
+.cursor-glow {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.4) 0%, rgba(168, 85, 247, 0) 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: all 0.15s ease;
+  will-change: left, top;
+}
+
+/* Trail effect */
+.cursor-trail {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #a855f7;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99997;
+  transform: translate(-50%, -50%);
+  transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  opacity: 0.6;
+  will-change: left, top;
+}
+
+/* Hover effects */
+.tech-cursor.hover {
+  width: 12px;
+  height: 12px;
+  background: #c084fc;
+  box-shadow: 0 0 20px #c084fc, 0 0 40px #a855f7;
+}
+
+.cursor-glow.hover {
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.6) 0%, rgba(168, 85, 247, 0) 70%);
+}
+
+.cursor-trail.hover {
+  width: 40px;
+  height: 40px;
+  border-color: #c084fc;
+  opacity: 1;
+}
+
+/* Click effect */
+.tech-cursor.click {
+  transform: translate(-50%, -50%) scale(0.6);
+  background: #7e22ce;
+}
+
+.cursor-trail.click {
+  transform: translate(-50%, -50%) scale(1.2);
+  border-color: #7e22ce;
+}
+
+/* Data particles */
+.cursor-particles {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99996;
+}
+
+.particle {
+  position: fixed;
+  width: 2px;
+  height: 2px;
+  background: #a855f7;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.tech-cursor.hover ~ .cursor-particles .particle {
+  animation: floatParticle 1s ease-out forwards;
+}
+
+@keyframes floatParticle {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x, 20px), var(--y, -20px)) scale(0);
+  }
+}
+
+/* Alternative: Circuit pattern cursor for tech vibe */
+.tech-cursor::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #a855f7;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.5;
+  transition: all 0.2s;
+}
+
+.tech-cursor.hover::before {
+  width: 30px;
+  height: 30px;
+  border-color: #c084fc;
+  opacity: 1;
+}
+
+/* Binary code effect on hover */
+.tech-cursor.hover::after {
+  content: '01';
+  position: absolute;
+  top: -20px;
+  left: 10px;
+  color: #a855f7;
+  font-size: 10px;
+  font-family: monospace;
+  white-space: nowrap;
+  animation: binaryFlow 1s linear infinite;
+}
+
+@keyframes binaryFlow {
+  0% {
+    content: '01';
+    opacity: 1;
+  }
+  25% {
+    content: '10';
+  }
+  50% {
+    content: '11';
+  }
+  75% {
+    content: '00';
+  }
+  100% {
+    content: '01';
+    opacity: 0;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+  html, body, button, a, input, textarea, select {
+    cursor: auto !important;
+  }
+  
+  .tech-cursor, .cursor-glow, .cursor-trail, .cursor-particles {
+    display: none;
+  }
+}
+
+
+
+
+
